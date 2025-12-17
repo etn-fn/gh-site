@@ -1,0 +1,18 @@
+on: workflow_dispatch
+name: Build and deploy GH Pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: build_and_deploy
+        uses: shalzz/zola-deploy-action@master
+        env:
+          # Target branch
+          PAGES_BRANCH: main
+          REPOSITORY: etn-fn/etn-fn.github.io
+          BUILD_DIR: .
+          # Provide personal access token
+          TOKEN: ${{ secrets.TOKEN }}
